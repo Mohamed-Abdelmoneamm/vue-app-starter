@@ -1,99 +1,128 @@
 # Vue App Starter
 
-A reusable Vue 3 + TypeScript project for building one feature at a time. The demo runs locally with no backend or environment file.
+Build a bilingual Vue 3 app with a working portal and a command-line generator for CRUD screens. Try the dashboard, edit employees and switch between English and Arabic without setting up a server.
 
-## Start a new app
+Built by [**Mohamed Abdelmoneam**](https://github.com/Mohamed-Abdelmoneamm) · [دليل البدء بالعربية](docs/README.ar.md) · [Contributing](CONTRIBUTING.md)
 
-Use Node 22.13 or later in the Node 22 series and npm. Run `nvm use` in the starter if you use nvm.
+![Quick start showing the commands to create my-app](docs/images/quick-start.png)
 
-From the **starter repository**, run the following commands. Replace `my-shop` with a lowercase project name.
+[Run locally](#run-locally) · [Create a project](#create-a-project) · [Environment](#environment) · [CRUD generator](#generate-a-crud-feature) · [Design system](#design-system) · [Deployment](#before-deployment)
+
+## Run locally
+
+Install Git, Node.js 22.13 or newer in the 22.x series, and npm. If you use nvm, run `nvm use` after entering the project folder.
 
 ```sh
-npm run create -- my-shop
-cd ../my-shop
+git clone https://github.com/Mohamed-Abdelmoneamm/vue-app-starter.git
+cd vue-app-starter
 npm ci
 npm run dev
 ```
 
-The create command exports the latest local commit to a sibling folder. It updates the app and package names and leaves Git history, local settings and dependencies behind. It stops if the destination exists. Run `git init -b main` inside the new app when you want to start its own history.
+`npm ci` installs the versions in `package-lock.json` into `node_modules/`. Open the URL printed by Vite. Select **Portal** and sign in with the prefilled demo account.
 
-To keep the starter's commit history, you can also run `git clone ./vue-app-starter my-shop` from its parent directory. A regular clone keeps the original name and points `origin` at the starter. Run `git remote remove origin` in that clone before setting your project's own remote.
+> **Demo only** · The login uses `demo@example.com` and `demo1234`. The session lasts for the browser tab. Employee records and personal preferences stay in this browser. Use sample data only.
 
-## Try the example
+![Portal dashboard with employee totals, monthly additions and active rate](docs/images/dashboard.png)
 
-Open `/example` or choose **View example**. The feature uses the same layers and routes as the generator. Six sample records let you try search, status filtering, pagination, validation, details, editing and confirmed deletion. Its Axios adapter stores changes in this browser, independently of your API settings. Use sample values here. The four route views live in `src/views/example/`.
+| Page                 | Path                                  | What you can do                                                    |
+| -------------------- | ------------------------------------- | ------------------------------------------------------------------ |
+| Quick start          | `/`                                   | Build and copy project and feature commands                        |
+| Demo portal          | `/portal`                             | Sign in with the prefilled demo account and explore the dashboard  |
+| Design system        | `/portal/design-system`               | Preview both themes, type, colors, status labels and form controls |
+| Employees            | `/portal/employees`                   | Browse recent employees, filter by status and manage records       |
+| Profile and settings | `/portal/profile`, `/portal/settings` | Edit the demo profile, language, theme and sidebar                 |
 
-| Page             | URL               | View               | Component            |
-| ---------------- | ----------------- | ------------------ | -------------------- |
-| Index and delete | `/example`        | `IndexExample.vue` | `ExampleList.vue`    |
-| Add              | `/example/add`    | `AddExample.vue`   | `ExampleAdd.vue`     |
-| Details          | `/example/show/1` | `ShowExample.vue`  | `ExampleDetails.vue` |
-| Edit             | `/example/edit/1` | `EditExample.vue`  | `ExampleEdit.vue`    |
+The dashboard summarizes the employees saved in this browser. The monthly chart counts current records by creation date and skips older records without dates. The Recent employees tab at `/portal/employees?recent=1` shows the five newest records.
+
+## Create a project
+
+Enter your project name or select **Use example** to try `my-app`. The terminal previews the commands before you copy them. Spaces become hyphens in the folder name.
+
+Run the following from the cloned `vue-app-starter` directory. Pick any available project name. The `portal-` prefix is optional.
+
+```sh
+npm run create -- my-app &&
+cd ../my-app &&
+npm ci &&
+npm run dev
+```
+
+This creates a sibling directory with its own name, package files and fresh `.env`. Existing directories are protected. The new app starts without Git history or installed dependencies. Use `git init -b main` inside the app to start its history.
+
+If npm reports `ENOENT` for `package.json`, check your working directory. For example, from `~/Projects` run `cd vue-app-starter` before `npm run create`.
+
+The command above exports the checked-out commit. The quick start page adds `--working-tree`, which includes uncommitted changes and untracked files visible to Git. Review `git status` first. It skips deleted files, symlinks and local environment files.
+
+## Environment
+
+If you cloned this repository, copy `.env.example` to `.env` to customize it. The project generator does this automatically. Restart Vite after edits. All `VITE_*` values are public.
+
+```dotenv
+VITE_APP_NAME=Vue Starter
+VITE_DEFAULT_THEME=dark
+VITE_API_BASE_URL=/api
+```
+
+- Use `http://localhost:8000/api` for a separate local server or replace `https://api.example.com/v1` with your API URL. The demo employees always use browser storage.
+- Set the theme to `light` or `dark`. Saved preferences take precedence. Choose **Restore defaults** in Settings to use the environment default again.
+- The app name scopes browser storage. The author credit and demo identity are defined in `src/base/Core/Config/index.ts`.
 
 ## Generate a CRUD feature
 
-Run one of these commands in the new app after `npm ci`.
+Run one of these commands from the new app.
 
 ```sh
-# Connect to your REST API
-npm run feature -- products
-
-# Work with sample records in the browser
 npm run feature -- orders --local
-
-# Specify an irregular singular name for files and classes
+npm run feature -- products
 npm run feature -- people --entity person
 ```
 
-Open `/products`, `/orders` or `/people` respectively. The generator keeps the route and folder name, removes a simple trailing plural s for class names and accepts `--entity` for exceptions. Existing directories are protected. The router collects `routes.ts` automatically. Add a navigation link wherever you need it.
+Open `/portal/orders`, `/portal/products` or `/portal/people`. The local option uses six browser-backed records. The other commands expect a REST API. Use `--entity` to override the singular name used for classes and filenames.
 
-In `src/modules/features/products/` you get the following files.
+Each feature has models and parameters in `core/`, API services and repositories in `data/`, and controllers and Vue components in `presentation/`. Find these under `src/modules/features/<feature>/`. Thin route views live in `src/views/<feature>/`. Update `scripts/templates/` to change future features.
 
-- `core/` contains the status enum, typed record model, ID, list filters and payload parameters.
-- `data/api/` defines paths and the Axios service. `data/repo/` handles mapping responses.
-- `presentation/controller/` manages request state. `presentation/components/` contains the list, details, add and edit components plus a shared form.
-- `routes.ts` loads the page views from `src/views/products/`.
+The generator creates `src/router/routes/features/<feature>.ts` and updates `features/index.ts`. Keep the two feature marker comments. The sidebar and page search (Ctrl or Cmd + K) use that registry. The session guard and shared layout live on the single parent in `src/router/routes/portalRoutes.ts`.
 
-The generator places `IndexProduct.vue`, `AddProduct.vue`, `EditProduct.vue` and `ShowProduct.vue` in that separate folder. The views import their components from `@features/products/presentation/components/`. The command stops if either destination exists.
+| Screen  | Sample path                  | API request relative to the base URL |
+| ------- | ---------------------------- | ------------------------------------ |
+| List    | `/portal/products`           | `GET products`                       |
+| Add     | `/portal/products/new`       | `POST products`                      |
+| Details | `/portal/products/1/details` | `GET products/1`                     |
+| Edit    | `/portal/products/1`         | `PUT products/1`                     |
+| Delete  | Confirm from the list        | `DELETE products/1`                  |
 
-### Connect a backend
+Records have a positive numeric ID, a name, an email and a status of `active` or `inactive`. Lists send `search`, optional `status`, `page` and `per_page`. Return an array or a `data` array with optional `meta.total`. Details accept a record or a data object containing it. Writes accept successful empty responses.
 
-The REST version loads the list when the page opens. Configure `VITE_API_BASE_URL` in `.env.local` if your base differs from `/api`. Restart Vite after changes. Every `VITE_*` setting is public. To switch a local feature to REST, remove the local client import and constructor in its API service and the sample data notice in its list.
+## Project structure
 
-| Action | Default request          | Contract                                                                                                                    |
-| ------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| List   | `GET /api/products`      | Sends search, optional status, page and per_page. Accepts an array or a data array with optional meta.total for pagination. |
-| Show   | `GET /api/products/1`    | Returns a record or a data object containing the record.                                                                    |
-| Add    | `POST /api/products`     | Sends name, email and status.                                                                                               |
-| Edit   | `PUT /api/products/1`    | Sends the same fields as add.                                                                                               |
-| Delete | `DELETE /api/products/1` | Requires confirmation in the list.                                                                                          |
+| Location                | Purpose                                                           |
+| ----------------------- | ----------------------------------------------------------------- |
+| `src/base/Core/`        | Shared configuration, HTTP utilities and browser-backed test data |
+| `src/modules/features/` | Feature models, data access, controllers and components           |
+| `src/router/`           | Vue Router configuration, route registry and login guard          |
+| `src/stores/`           | Pinia stores for the session, profile and preferences             |
+| `src/views/`            | Page entry points                                                 |
+| `scripts/`              | Project generator, feature generator and templates                |
+| `tests/`                | Vitest coverage for generators, routing and data behavior         |
 
-Records use a positive numeric ID, a name, an email and a status of `active` or `inactive`. Change these fields together in the model, parameters, form, list and details. Adjust paths in the endpoints file and override HTTP methods in the service as needed. Writes require a successful HTTP response and support empty response bodies. Run `npm run check` after edits. For changes to future features, edit `scripts/templates/`.
+## Design system
 
-## Where things live
+Edit the semantic colors, spacing and corner radii in `src/styles/_tokens.scss`. Shared typography, panels, focus states and tables are in `src/styles/main.scss`. PrimeVue uses the Aura preset customized in `src/styles/primeTheme.ts`. Keep the Tailwind import in `src/styles/tailwind.css`.
 
-| Location                        | Purpose                                                                                          |
-| ------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `src/main.ts`                   | Pinia persistence, PrimeVue Aura, PrimeIcons, toast service, Vue I18n and Vue Router             |
-| `src/base/`                     | Core models, parameters, environment settings, Axios, API services, repositories and controllers |
-| `src/modules/features/example/` | CRUD example with a local Axios adapter                                                          |
-| `src/views/example/`            | Index, add, edit and show views for the example feature                                          |
-| `src/router/`                   | History routing, lazy views, NProgress, scroll restoration and the 404 page                      |
-| `src/locales/`, `src/stores/`   | English, Arabic, RTL and saved language and theme preferences                                    |
-| `src/styles/`                   | Tailwind CSS layers, Sass tokens and global theme styles                                         |
-| `tsconfig.app.json`             | Shared alias definitions for TypeScript, Vite, Vitest and Sass                                   |
+Use `@/` for `src/`, `@base/` for `src/base/`, `@features/` for `src/modules/features/`, `@shared/` for `src/shared/` and `@styles/` for `src/styles/`. Add UI text to both files in `src/locales/`. Use logical CSS properties for Arabic. Font licenses are in `src/assets/fonts/`.
 
-Use `@/` for `src/`, `@base/` for `src/base/`, `@features/` for `src/modules/features/`, `@shared/` for `src/shared/` and `@styles/` for `src/styles/`. For Sass, use `@use "@styles/tokens" as *;`. Keep the Tailwind import in `tailwind.css` and use `<style scoped lang="scss">` in Vue components.
+## Before deployment
 
-## Replace the demo
+Replace the demo in `src/stores/session.ts` with your backend's session flow and enforce authorization on the server. Replace the sample dashboard and employees with your own feature data.
 
-Replace `src/views/HomeView.vue` and the header links in `src/App.vue`. Remove `src/modules/features/example/` and `src/views/example/` together when you no longer need the CRUD demo. The generator uses its own templates. Replace `public/mark.svg` and remove `src/assets/stack.svg` after replacing the home page. Update the PrimeVue preset in `src/main.ts` and color variables in `src/styles/main.scss`.
+| Command             | Purpose                                                  |
+| ------------------- | -------------------------------------------------------- |
+| `npm run lint`      | Check source files with ESLint                           |
+| `npm test`          | Run the Vitest suite once                                |
+| `npm run typecheck` | Check Vue and TypeScript files                           |
+| `npm run build`     | Type-check and create the production bundle in `dist/`   |
+| `npm run check`     | Run lint, tests and the full build, as in GitHub Actions |
+| `npm run preview`   | Serve the production bundle locally after building       |
 
-## Quality checks and deployment
-
-- `npm run lint` checks Vue and TypeScript with ESLint. `npm run format` rewrites files with Prettier.
-- `npm test` runs Vitest. `npm run typecheck` checks all application and test TypeScript files.
-- `npm run check` runs lint, tests, type checking and a production build.
-- `npm run preview` serves the built `dist/` folder locally.
-
-For production, serve `dist/` and configure the host to fall back to `index.html` for client routes. Serve static files and API requests before the fallback.
+Configure the host to serve static files and API requests first, then fall back to `index.html` for client routes.
