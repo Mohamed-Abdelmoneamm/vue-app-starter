@@ -1,12 +1,16 @@
 import type { RouteRecordRaw } from "vue-router";
 import { dashboardRoutes } from "./dashboard";
 import { exampleRoutes } from "./example";
+import { profileRoutes } from "./profile";
+import { settingsRoutes } from "./settings";
 // Feature imports
 
 export const portalPages: RouteRecordRaw[] = [
   ...dashboardRoutes,
   ...exampleRoutes,
   // Feature routes
+  ...profileRoutes,
+  ...settingsRoutes,
   {
     path: "start",
     alias: "/start",

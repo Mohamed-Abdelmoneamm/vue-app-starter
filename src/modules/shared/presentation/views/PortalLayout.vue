@@ -4,11 +4,13 @@ import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import Drawer from "primevue/drawer";
 import { usePreferences } from "@/stores/preferences";
+import { useProfile } from "@/stores/profile";
 import PreferencesMenu from "@shared/components/PreferencesMenu.vue";
 import PortalSearch from "../components/PortalSearch.vue";
 import PortalNavigation from "../components/PortalNavigation.vue";
 
 const prefs = usePreferences();
+const profile = useProfile();
 const route = useRoute();
 const { t, locale } = useI18n();
 const open = ref(false);
@@ -52,6 +54,18 @@ const open = ref(false);
         <div class="ms-auto flex shrink-0 items-center gap-2 sm:gap-5">
           <PortalSearch />
           <PreferencesMenu />
+          <RouterLink
+            to="/portal/profile"
+            class="profile"
+            :aria-label="t('portal.profile')"
+            :title="profile.name"
+          >
+            <span class="avatar">{{ profile.initials }}</span>
+            <span class="hidden max-w-56 lg:grid">
+              <bdi class="truncate text-sm font-semibold">{{ profile.name }}</bdi>
+              <bdi class="truncate text-xs text-muted">{{ profile.title }}</bdi>
+            </span>
+          </RouterLink>
         </div>
       </header>
       <main
