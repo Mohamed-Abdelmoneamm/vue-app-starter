@@ -1,0 +1,117 @@
+@use "@styles/tokens" as *;
+
+:root {
+  font-family: "Inter Variable", "Segoe UI", Arial, sans-serif;
+  --bg: #f7f9fc;
+  --surface: white;
+  --ink: #12213d;
+  --muted: #58677f;
+  --line: #dfe5ee;
+  --accent: #2459e0;
+  --soft: #edf3ff;
+  --code: #f0f4fa;
+  color-scheme: light;
+  &.dark {
+    color-scheme: dark;
+    --bg: #0d1422;
+    --surface: #141f33;
+    --ink: #eff5ff;
+    --line: #2e3e58;
+    --muted: #a9bad5;
+    --accent: #94b6ff;
+    --soft: #1b2b4e;
+    --code: #1d2a40;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.shell {
+  width: min($container, calc(100% - 48px));
+  margin-inline: auto;
+}
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  .shell {
+    min-height: 76px;
+  }
+  .brand {
+    font-weight: 730;
+    font-size: 1.2rem;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  nav {
+    margin-inline-start: 32px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 550;
+  }
+  nav a:hover,
+  .router-link-active {
+    color: var(--accent);
+  }
+  .brand {
+    color: var(--ink);
+  }
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  &:hover {
+    color: var(--accent);
+    background: var(--soft);
+  }
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 4px 12px #162a5005;
+}
+#nprogress .bar {
+  background: var(--accent);
+}
+:root[dir="rtl"] {
+  font-family: Tahoma, Arial, sans-serif;
+  * {
+    letter-spacing: normal;
+  }
+}
+@include compact {
+  .shell {
+    width: calc(100% - 32px);
+  }
+  .topbar {
+    .shell {
+      padding-block: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      margin: 0;
+      padding-inline: 4px;
+    }
+    .brand {
+      font-size: 1.05rem;
+    }
+  }
+}
