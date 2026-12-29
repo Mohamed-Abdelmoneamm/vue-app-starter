@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -25,5 +26,16 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Check release tag against package metadata
+        if: github.ref_type == 'tag'
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict')
+          const { version } = require('./package.json')
+          const lock = require('./package-lock.json')
+          assert.equal(process.env.GITHUB_REF_NAME, 'v' + version)
+          assert.equal(lock.version, version)
+          assert.equal(lock.packages[''].version, version)
+          NODE
       - run: npm ci --no-fund --no-audit
       - run: npm run check

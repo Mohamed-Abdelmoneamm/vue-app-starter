@@ -1,6 +1,9 @@
 # Vue App Starter
 
-Build a bilingual Vue 3 app with a working portal and a command-line generator for CRUD screens. Try the dashboard, edit employees and switch between English and Arabic without setting up a server.
+[![Latest release](https://img.shields.io/github/v/release/Mohamed-Abdelmoneamm/vue-app-starter?color=27835c&label=release)](https://github.com/Mohamed-Abdelmoneamm/vue-app-starter/releases/latest)
+[![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-34516b)](.nvmrc)
+
+Build a bilingual Vue 3 app with a working portal and a command-line generator for CRUD screens. Try the dashboard, edit employees and switch between English and Arabic without setting up a backend.
 
 Built by [**Mohamed Abdelmoneam**](https://github.com/Mohamed-Abdelmoneamm) · [دليل البدء بالعربية](docs/README.ar.md) · [Contributing](CONTRIBUTING.md)
 
@@ -12,14 +15,20 @@ Built by [**Mohamed Abdelmoneam**](https://github.com/Mohamed-Abdelmoneamm) · [
 
 Install Git, Node.js 22.13 or newer in the 22.x series, and npm. If you use nvm, run `nvm use` after entering the project folder.
 
+The commands below start from the [v0.1.0 release](https://github.com/Mohamed-Abdelmoneamm/vue-app-starter/releases/tag/v0.1.0). See the [changelog](CHANGELOG.md) for what ships in this version.
+
 ```sh
-git clone https://github.com/Mohamed-Abdelmoneamm/vue-app-starter.git
+git clone --branch v0.1.0 https://github.com/Mohamed-Abdelmoneamm/vue-app-starter.git
 cd vue-app-starter
 npm ci
 npm run dev
 ```
 
 `npm ci` installs the versions in `package-lock.json` into `node_modules/`. Open the URL printed by Vite. Select **Portal** and sign in with the prefilled demo account.
+
+Cloning a tag checks out a fixed commit. Run `git switch -c my-changes` before committing edits to the starter. If you downloaded the source ZIP instead, extract it and run `git init` in the extracted folder before using `npm run create -- my-app --working-tree`.
+
+**Just exploring?** Download the prebuilt demo ZIP from the release, extract it and run `npx serve -s dist` from the folder containing `dist/`. The demo needs an HTTP server for routing. Use the Git checkout for the generators.
 
 > **Demo only** · The login uses `demo@example.com` and `demo1234`. The session lasts for the browser tab. Employee records and personal preferences stay in this browser. Use sample data only.
 

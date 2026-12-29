@@ -6,10 +6,10 @@
 
 ## تشغيل المشروع لأول مرة
 
-ثبّت Git وNode.js من سلسلة 22 بإصدار 22.13 أو أحدث، ثم افتح الطرفية في المجلد الذي تحفظ فيه مشاريعك.
+ثبّت Git وNode.js من سلسلة 22 بإصدار 22.13 أو أحدث، ثم افتح الطرفية في المجلد الذي تحفظ فيه مشاريعك. تنزّل الأوامر التالية [الإصدار v0.1.0](https://github.com/Mohamed-Abdelmoneamm/vue-app-starter/releases/tag/v0.1.0).
 
 ```sh
-git clone https://github.com/Mohamed-Abdelmoneamm/vue-app-starter.git
+git clone --branch v0.1.0 https://github.com/Mohamed-Abdelmoneamm/vue-app-starter.git
 cd vue-app-starter
 npm ci
 npm run dev
@@ -21,6 +21,10 @@ npm run dev
 - يشغّل `npm run dev` خادم Vite. افتح الرابط الذي يظهر في الطرفية، ثم اختر **العربية** من الشريط العلوي.
 
 في المرات التالية، يكفي تشغيل `npm run dev` من مجلد المشروع ما دامت الحزم المثبّتة لم تتغير.
+
+إذا أردت حفظ تعديلاتك على القالب نفسه، أنشئ فرعًا باستخدام `git switch -c my-changes`. إذا نزّلت الكود في ملف ZIP، فكّ الضغط وشغّل `git init` في مجلد المشروع ثم استخدم `npm run create -- my-app --working-tree` لإنشاء تطبيق جديد.
+
+للتجربة السريعة، نزّل ملف العرض الجاهز من صفحة الإصدار وفكّ الضغط، ثم نفّذ `npx serve -s dist` في المجلد الذي يحتوي على `dist/`. لإنشاء المشاريع والميزات استخدم نسخة الكود المصدري.
 
 ## إنشاء مشروع مستقل
 
