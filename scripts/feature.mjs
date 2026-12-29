@@ -1,5 +1,5 @@
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
 import process from "node:process";
 import { parseArgs } from "node:util";
 import { format, resolveConfig } from "prettier";
@@ -25,12 +25,18 @@ const words = (name) => name.split("-").map((word) => word[0].toUpperCase() + wo
 const entity = values.entity ?? slug.replace(/([^s-])s$/, "$1");
 const title = words(slug).join(" ");
 const root = join("src/modules/features", slug);
+const views = join("src/views", slug);
+for (const destination of [root, views]) {
+  if (existsSync(destination)) {
+    console.error("Destination already exists at " + destination);
+    process.exit(1);
+  }
+}
 const templates = join(import.meta.dirname, "templates");
 const replacements = {
   __slug__: slug,
   __entity__: entity,
   __Name__: words(entity).join(""),
-  __view__: slug.replace(/-([a-z0-9])/g, (_, letter) => letter.toUpperCase()),
   __Title__: title,
   __Heading__: slug === "example" ? '{{t("example")}}' : title,
   __localImport__: values.local
@@ -46,18 +52,17 @@ const options = await resolveConfig(import.meta.filename);
 const files = [];
 for (const entry of readdirSync(templates, { recursive: true })) {
   if (!entry.endsWith(".tpl")) continue;
-  const filepath = join(root, render(entry.slice(0, -4)));
+  const filename = render(entry.slice(0, -4));
+  const filepath = entry.startsWith("views" + sep)
+    ? join(views, relative("views", filename))
+    : join(root, filename);
   const source = render(readFileSync(join(templates, entry), "utf8"));
   files.push([filepath, await format(source, { ...options, filepath })]);
 }
 
-mkdirSync(dirname(root), { recursive: true });
-try {
-  mkdirSync(root);
-} catch (error) {
-  if (error.code !== "EEXIST") throw error;
-  console.error("Feature already exists at " + root);
-  process.exit(1);
+for (const destination of [root, views]) {
+  mkdirSync(dirname(destination), { recursive: true });
+  mkdirSync(destination);
 }
 for (const [file, source] of files) {
   mkdirSync(dirname(file), { recursive: true });
@@ -66,6 +71,8 @@ for (const [file, source] of files) {
 console.log(
   "Created " +
     root +
+    " and " +
+    views +
     ". Open /" +
     slug +
     (values.local

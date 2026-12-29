@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ExampleDetails from "../presentation/components/ExampleDetails.vue";
+import ExampleDetails from "@features/example/presentation/components/ExampleDetails.vue";
 defineProps<{ id: number }>();
 </script>
 

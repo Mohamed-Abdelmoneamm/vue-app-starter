@@ -21,14 +21,14 @@ To keep the starter's commit history, you can also run `git clone ./vue-app-star
 
 ## Try the example
 
-Open `/example` or choose **View example**. The feature uses the same layers and routes as the generator. Six sample records let you try search, status filtering, pagination, validation, details, editing and confirmed deletion. Its Axios adapter stores changes in this browser, independently of your API settings. Use sample values here. The original checklist remains at `/tasks`.
+Open `/example` or choose **View example**. The feature uses the same layers and routes as the generator. Six sample records let you try search, status filtering, pagination, validation, details, editing and confirmed deletion. Its Axios adapter stores changes in this browser, independently of your API settings. Use sample values here. The four route views live in `src/views/example/`.
 
-| Page             | URL               | View                | Component            |
-| ---------------- | ----------------- | ------------------- | -------------------- |
-| Index and delete | `/example`        | `exampleIndex.vue`  | `ExampleList.vue`    |
-| Add              | `/example/add`    | `CreateExample.vue` | `ExampleAdd.vue`     |
-| Details          | `/example/show/1` | `exampleShow.vue`   | `ExampleDetails.vue` |
-| Edit             | `/example/edit/1` | `exampleEdit.vue`   | `ExampleEdit.vue`    |
+| Page             | URL               | View               | Component            |
+| ---------------- | ----------------- | ------------------ | -------------------- |
+| Index and delete | `/example`        | `IndexExample.vue` | `ExampleList.vue`    |
+| Add              | `/example/add`    | `AddExample.vue`   | `ExampleAdd.vue`     |
+| Details          | `/example/show/1` | `ShowExample.vue`  | `ExampleDetails.vue` |
+| Edit             | `/example/edit/1` | `EditExample.vue`  | `ExampleEdit.vue`    |
 
 ## Generate a CRUD feature
 
@@ -52,7 +52,9 @@ In `src/modules/features/products/` you get the following files.
 - `core/` contains the status enum, typed record model, ID, list filters and payload parameters.
 - `data/api/` defines paths and the Axios service. `data/repo/` handles mapping responses.
 - `presentation/controller/` manages request state. `presentation/components/` contains the list, details, add and edit components plus a shared form.
-- `views/` contains the four lazy route views. `routes.ts` maps them to the URLs.
+- `routes.ts` loads the page views from `src/views/products/`.
+
+The generator places `IndexProduct.vue`, `AddProduct.vue`, `EditProduct.vue` and `ShowProduct.vue` in that separate folder. The views import their components from `@features/products/presentation/components/`. The command stops if either destination exists.
 
 ### Connect a backend
 
@@ -75,7 +77,7 @@ Records use a positive numeric ID, a name, an email and a status of `active` or 
 | `src/main.ts`                   | Pinia persistence, PrimeVue Aura, PrimeIcons, toast service, Vue I18n and Vue Router             |
 | `src/base/`                     | Core models, parameters, environment settings, Axios, API services, repositories and controllers |
 | `src/modules/features/example/` | CRUD example with a local Axios adapter                                                          |
-| `src/modules/features/tasks/`   | Example checklist using `public/tasks.json` and a persisted Pinia store                          |
+| `src/views/example/`            | Index, add, edit and show views for the example feature                                          |
 | `src/router/`                   | History routing, lazy views, NProgress, scroll restoration and the 404 page                      |
 | `src/locales/`, `src/stores/`   | English, Arabic, RTL and saved language and theme preferences                                    |
 | `src/styles/`                   | Tailwind CSS layers, Sass tokens and global theme styles                                         |
@@ -85,7 +87,7 @@ Use `@/` for `src/`, `@base/` for `src/base/`, `@features/` for `src/modules/fea
 
 ## Replace the demo
 
-Replace `src/views/HomeView.vue` and the header links in `src/App.vue`. Remove `src/modules/features/tasks/` and `public/tasks.json` together. Remove `src/modules/features/example/` when you no longer need the CRUD demo. The generator works independently of both demo folders. Replace `public/mark.svg` and remove `src/assets/stack.svg` after replacing the home page. Update the PrimeVue preset in `src/main.ts` and color variables in `src/styles/main.scss`.
+Replace `src/views/HomeView.vue` and the header links in `src/App.vue`. Remove `src/modules/features/example/` and `src/views/example/` together when you no longer need the CRUD demo. The generator uses its own templates. Replace `public/mark.svg` and remove `src/assets/stack.svg` after replacing the home page. Update the PrimeVue preset in `src/main.ts` and color variables in `src/styles/main.scss`.
 
 ## Quality checks and deployment
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ExampleEdit from "../presentation/components/ExampleEdit.vue";
+import ExampleEdit from "@features/example/presentation/components/ExampleEdit.vue";
 defineProps<{ id: number }>();
 </script>
 
