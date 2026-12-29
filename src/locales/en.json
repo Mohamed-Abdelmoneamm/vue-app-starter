@@ -117,6 +117,16 @@
   "build": "Build for production",
   "by": "Built by",
   "design": {
+    "title": "Design system",
+    "intro": "Preview the shared colors, typography, and controls in either theme.",
+    "colors": "Color tokens",
+    "type": "Typography and status",
+    "heading": "Page heading",
+    "section": "Section heading",
+    "body": "Body text for paragraphs and labels.",
+    "muted": "Secondary text for hints and metadata.",
+    "controls": "Controls",
+    "placeholder": "Enter a name",
     "clear": "Clear"
   },
   "featureHeadline": "Add a",

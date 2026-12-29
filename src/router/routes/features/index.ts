@@ -8,6 +8,12 @@ import { settingsRoutes } from "./settings";
 export const portalPages: RouteRecordRaw[] = [
   ...dashboardRoutes,
   ...exampleRoutes,
+  {
+    path: "design-system",
+    name: "portal-design-system",
+    component: () => import("@/views/DesignSystemView.vue"),
+    meta: { section: "portal-design-system", titleKey: "design.title", icon: "pi pi-palette" },
+  },
   // Feature routes
   ...profileRoutes,
   ...settingsRoutes,

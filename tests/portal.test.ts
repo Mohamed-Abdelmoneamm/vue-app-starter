@@ -74,6 +74,24 @@ describe("portal", () => {
     expect(router.currentRoute.value.query.redirect).toBe("/portal");
   });
 
+  it("opens the design system from old links inside the protected portal", async () => {
+    const router = makeRouter();
+    const path = "/portal/design-system";
+    await router.push("/design-system");
+    expect(router.currentRoute.value.name).toBe("login");
+    expect(router.currentRoute.value.query.redirect).toBe(path);
+
+    useSession().login(demoLogin.email, demoLogin.password);
+    await router.push("/design-system");
+    expect(router.currentRoute.value.path).toBe(path);
+    expect(router.currentRoute.value.meta).toMatchObject({
+      portal: true,
+      requiresAuth: true,
+      section: "portal-design-system",
+      icon: "pi pi-palette",
+    });
+  });
+
   it.each([
     ["add", "new", "add"],
     ["show", "42/details", "show/42"],
