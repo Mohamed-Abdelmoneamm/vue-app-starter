@@ -9,6 +9,7 @@ export const routes: RouteRecordRaw[] = [
     component: () => import("@/views/HomeView.vue"),
     meta: { titleKey: "start" },
   },
+  { path: "/design-system", redirect: { name: "portal-design-system" } },
   ...authRoutes,
   ...portalRoutes,
   {
