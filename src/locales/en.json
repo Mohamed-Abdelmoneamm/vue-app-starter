@@ -89,6 +89,7 @@
     "autoSave": "Changes are saved automatically in this browser.",
     "reset": "Restore defaults",
     "greeting": "Welcome, {name}",
+    "records": "Total employees",
     "recent": "Recent employees",
     "email": "Email address",
     "search": "Find a page",
@@ -101,7 +102,14 @@
     "employeeDetails": "Employee details",
     "allEmployees": "All employees",
     "recentHint": "The five most recently added employees.",
-    "addedOn": "Date added"
+    "employeeStatus": "Employee status",
+    "added": "Employees added",
+    "monthRange": "Last {count} months",
+    "yearRange": "Last 12 months",
+    "period": "Chart period",
+    "noDates": "Records without a date are excluded from this chart.",
+    "addedOn": "Date added",
+    "activeRate": "Active rate"
   },
   "project": "Back to new project",
   "projectName": "Enter your project name",

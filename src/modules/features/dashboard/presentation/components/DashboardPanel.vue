@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import Button from "primevue/button";
 import { useProfile } from "@/stores/profile";
+import ExampleOverview from "@features/example/presentation/components/ExampleOverview.vue";
 
 const { t, locale } = useI18n();
 const profile = useProfile();
@@ -19,6 +21,13 @@ const date = computed(() =>
         </h1>
         <p class="mt-2 text-sm text-muted">{{ date }}</p>
       </div>
+      <Button
+        as="router-link"
+        :to="{ name: 'portal-employees-add' }"
+        icon="pi pi-plus"
+        :label="t('portal.addEmployee')"
+      />
     </header>
+    <ExampleOverview />
   </div>
 </template>
