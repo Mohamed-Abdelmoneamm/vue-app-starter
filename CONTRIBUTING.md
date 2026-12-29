@@ -27,7 +27,7 @@ For dependent changes, base each branch on its prerequisite and point its pull r
 Use a fresh project name and run the commands from a Git checkout of the starter.
 
 ```sh
-npm run create -- starter-smoke
+npm run create -- starter-smoke --working-tree
 cd ../starter-smoke
 npm ci
 npm run feature -- orders --local
