@@ -1,11 +1,12 @@
 import axios from "axios";
-import { env } from "@base/Core/Config";
+import { env, author } from "@base/Core/Config";
 
 interface Row {
   id: number;
   name: string;
   email: string;
   status: string;
+  createdAt?: string;
 }
 
 interface Collection {
@@ -14,7 +15,9 @@ interface Collection {
 }
 
 function sample(): Collection {
-  const names = ["Alex Morgan", "Nour Ali", "Sara Chen", "Omar Adel", "Sam Lee", "Aya Hassan"];
+  const names = [author, "Nour Ali", "Sara Chen", "Omar Adel", "Sam Lee", "Aya Hassan"];
+  const today = new Date();
+  const monthsAgo = [0, 0, 1, 3, 3, 5];
   return {
     nextId: names.length + 1,
     rows: names.map((name, i) => ({
@@ -22,6 +25,11 @@ function sample(): Collection {
       name,
       email: name.split(" ")[0]?.toLowerCase() + "@example.com",
       status: i % 3 === 2 ? "inactive" : "active",
+      createdAt: new Date(
+        today.getFullYear(),
+        today.getMonth() - (monthsAgo[i] ?? 0),
+        1,
+      ).toISOString(),
     })),
   };
 }
@@ -36,6 +44,8 @@ export function localCrudClient(
     adapter: async (config) => {
       const raw = storage.getItem(key);
       const db: Collection = raw === null ? sample() : JSON.parse(raw);
+      // Keep the sample dates fixed across visits, including month boundaries.
+      if (raw === null) storage.setItem(key, JSON.stringify(db));
       const { rows } = db;
       const id = Number(config.url?.split("/")[1]);
       const index = rows.findIndex((row) => row.id === id);
@@ -50,7 +60,8 @@ export function localCrudClient(
         const query = String(config.params?.search ?? "")
           .trim()
           .toLowerCase();
-        const filtered = rows.filter(
+        const source = config.params?.recent ? rows.slice(0, config.params.recent) : rows;
+        const filtered = source.filter(
           (row) =>
             (!config.params?.status || row.status === config.params.status) &&
             (row.name + " " + row.email).toLowerCase().includes(query),
@@ -66,8 +77,13 @@ export function localCrudClient(
       if (config.method === "get") return reply({ data: rows[index] });
       if (config.method === "delete") rows.splice(index, 1);
       else if (config.method === "post")
-        rows.unshift({ ...JSON.parse(config.data), id: db.nextId++ });
-      else if (config.method === "put") rows[index] = { ...JSON.parse(config.data), id };
+        rows.unshift({
+          ...JSON.parse(config.data),
+          id: db.nextId++,
+          createdAt: new Date().toISOString(),
+        });
+      else if (config.method === "put")
+        rows[index] = { ...JSON.parse(config.data), id, createdAt: rows[index]?.createdAt };
       else throw new Error("Unsupported operation");
       storage.setItem(key, JSON.stringify(db));
       return reply(null);

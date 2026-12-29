@@ -50,9 +50,9 @@ describe("CRUD lifecycle", () => {
     await controller.fetchList(new IndexParams("", 2, 5));
     expect(controller.total).toBe(6);
     expect(controller.listState.value).toEqual({ status: "success", data: ["Aya Hassan"] });
-    await controller.fetchList(new IndexParams(" ALEX "));
+    await controller.fetchList(new IndexParams(" MOHAMED "));
     expect(controller.total).toBe(1);
-    expect(controller.listState.value).toEqual({ status: "success", data: ["Alex Morgan"] });
+    expect(controller.listState.value).toEqual({ status: "success", data: ["Mohamed Abdelmoneam"] });
   });
 
   it("creates, reads, updates and deletes a record", async () => {

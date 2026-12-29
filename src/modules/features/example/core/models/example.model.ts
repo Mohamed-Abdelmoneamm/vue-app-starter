@@ -7,6 +7,7 @@ export default class ExampleModel extends BaseModel {
     public readonly name: string,
     public readonly email: string,
     public readonly status: ExampleStatus,
+    public readonly createdAt?: Date,
   ) {
     super(id);
   }
@@ -28,6 +29,16 @@ export default class ExampleModel extends BaseModel {
     ) {
       throw new TypeError("Invalid example record");
     }
-    return new ExampleModel(value.id, value.name, value.email, value.status);
+    const date =
+      "createdAt" in value && typeof value.createdAt === "string"
+        ? new Date(value.createdAt)
+        : undefined;
+    return new ExampleModel(
+      value.id,
+      value.name,
+      value.email,
+      value.status,
+      date && Number.isFinite(date.getTime()) ? date : undefined,
+    );
   }
 }
