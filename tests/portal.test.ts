@@ -5,6 +5,9 @@ import { authGuard, returnPath } from "@/router/guards";
 import { routes } from "@/router/routes";
 import { portalPages } from "@/router/routes/features";
 import { useSession, demoLogin } from "@/stores/session";
+import { useProfile } from "@/stores/profile";
+import { env } from "@base/Core/Config";
+import { usePreferences } from "@/stores/preferences";
 
 function makeRouter() {
   const router = createRouter({ history: createMemoryHistory(), routes });
@@ -19,7 +22,7 @@ describe("portal", () => {
 
   it("redirects signed-out visitors and preserves a protected URL", async () => {
     const router = makeRouter();
-    const next = "/portal/example?tab=edit#details";
+    const next = "/portal/profile?tab=edit#details";
     await router.push(next);
     expect(router.currentRoute.value.name).toBe("login");
     expect(returnPath(router, router.currentRoute.value.query.redirect)).toBe(next);
@@ -36,7 +39,7 @@ describe("portal", () => {
     await router.push("/login");
     expect(router.currentRoute.value.name).toBe("portal-dashboard");
     session.logout();
-    await router.push("/example");
+    await router.push("/settings");
     expect(router.currentRoute.value.name).toBe("login");
   });
 
@@ -69,5 +72,19 @@ describe("portal", () => {
     await router.push("/portal");
     expect(router.currentRoute.value.name).toBe("login");
     expect(router.currentRoute.value.query.redirect).toBe("/portal");
+  });
+
+  it("validates profile edits separately from login and resets preferences", () => {
+    const profile = useProfile();
+    const prefs = usePreferences();
+    expect(profile.name).toBe("Mohamed Abdelmoneam");
+    expect(profile.initials).toBe("MA");
+    expect(profile.save("   ", "", "me@example.org")).toBe(false);
+    expect(profile.save("Lina Ali", "Designer", "lina@example.org")).toBe(true);
+    expect(profile.initials).toBe("LA");
+    expect(useSession().signedIn).toBe(false);
+    prefs.$patch({ language: "ar", dark: !env.defaultDark, collapsed: true });
+    prefs.$reset();
+    expect(prefs.$state).toEqual({ language: "en", dark: env.defaultDark, collapsed: false });
   });
 });
