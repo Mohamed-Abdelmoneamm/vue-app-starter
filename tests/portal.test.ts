@@ -1,0 +1,73 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { createPinia, setActivePinia } from "pinia";
+import { createMemoryHistory, createRouter } from "vue-router";
+import { authGuard, returnPath } from "@/router/guards";
+import { routes } from "@/router/routes";
+import { portalPages } from "@/router/routes/features";
+import { useSession, demoLogin } from "@/stores/session";
+
+function makeRouter() {
+  const router = createRouter({ history: createMemoryHistory(), routes });
+  router.beforeEach(authGuard);
+  return router;
+}
+
+describe("portal", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
+
+  it("redirects signed-out visitors and preserves a protected URL", async () => {
+    const router = makeRouter();
+    const next = "/portal/example?tab=edit#details";
+    await router.push(next);
+    expect(router.currentRoute.value.name).toBe("login");
+    expect(returnPath(router, router.currentRoute.value.query.redirect)).toBe(next);
+    expect(returnPath(router, "//example.com")).toBe("/portal");
+    expect(returnPath(router, "/login")).toBe("/portal");
+    expect(returnPath(router, "/missing")).toBe("/portal");
+  });
+
+  it("keeps the login screen out of the active session and guards the portal after logout", async () => {
+    const router = makeRouter();
+    const session = useSession();
+    expect(session.login(demoLogin.email, "wrong")).toBe(false);
+    expect(session.login(demoLogin.email, demoLogin.password)).toBe(true);
+    await router.push("/login");
+    expect(router.currentRoute.value.name).toBe("portal-dashboard");
+    session.logout();
+    await router.push("/example");
+    expect(router.currentRoute.value.name).toBe("login");
+  });
+
+  it("keeps page names unique and protects each sidebar section and alias", () => {
+    const router = makeRouter();
+    const names = portalPages.map((page) => page.name);
+    expect(new Set(names).size).toBe(names.length);
+    for (const page of portalPages) {
+      expect(
+        router.resolve({ name: page.name, params: page.path.includes(":id") ? { id: 1 } : {} }).meta
+          .requiresAuth,
+      ).toBe(true);
+      if (page.meta?.icon) expect(page.meta.section).toBe(page.name);
+    }
+    for (const route of router.getRoutes().filter((route) => route.aliasOf)) {
+      expect(router.resolve(route.path.replace(/:id\([^)]+\)/, "1")).meta.requiresAuth).toBe(true);
+    }
+  });
+
+  it("keeps the starter public and mounts one protected portal", async () => {
+    const router = makeRouter();
+    expect(routes.filter((route) => route.meta?.portal).map((route) => route.path)).toEqual([
+      "/portal",
+    ]);
+    for (const path of ["/admin", "/org", "/organization"]) {
+      expect(router.resolve(path).name).toBe("not-found");
+    }
+    await router.push("/");
+    expect(router.currentRoute.value.name).toBe("home");
+    await router.push("/portal");
+    expect(router.currentRoute.value.name).toBe("login");
+    expect(router.currentRoute.value.query.redirect).toBe("/portal");
+  });
+});

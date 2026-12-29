@@ -1,5 +1,6 @@
 import type { RouteRecordRaw } from "vue-router";
 import { portalRoutes } from "./portalRoutes";
+import { authRoutes } from "./auth";
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -8,6 +9,7 @@ export const routes: RouteRecordRaw[] = [
     component: () => import("@/views/HomeView.vue"),
     meta: { titleKey: "start" },
   },
+  ...authRoutes,
   ...portalRoutes,
   {
     path: "/:pathMatch(.*)*",

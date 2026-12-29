@@ -7,8 +7,6 @@ import { usePreferences } from "@/stores/preferences";
 import { env } from "@base/Core/Config";
 import { http } from "@base/Core/NetworkStructure/networking/networkService";
 
-import StarterLayout from "@shared/components/StarterLayout.vue";
-
 const prefs = usePreferences();
 const route = useRoute();
 const { t, locale } = useI18n();
@@ -27,7 +25,6 @@ watchEffect(() => {
 </script>
 
 <template>
-  <RouterView v-if="route.name === 'home'" />
-  <StarterLayout v-else><RouterView /></StarterLayout>
+  <RouterView />
   <Toast position="bottom-center" class="max-w-[90vw]" />
 </template>

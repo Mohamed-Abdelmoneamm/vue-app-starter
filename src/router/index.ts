@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import progress from "nprogress";
 import { routes } from "./routes";
+import { authGuard } from "./guards";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -12,6 +13,7 @@ progress.configure({ showSpinner: false });
 router.beforeEach(() => {
   progress.start();
 });
+router.beforeEach(authGuard);
 router.afterEach(() => {
   progress.done();
 });
