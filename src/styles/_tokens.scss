@@ -1,8 +1,36 @@
-$container: 1024px;
-$compact: 720px;
-
-@mixin compact {
-  @media (max-width: $compact) {
-    @content;
+$container: 1060px;
+:root {
+  --vue-green: #42b883;
+  --vue-blue: #35495e;
+  --bg: #fafcfd;
+  --surface: #ffffff;
+  --code: #f1f5f8;
+  --ink: #172636;
+  --muted: #536579;
+  --line: #dfe6ed;
+  --field-line: #b4c2cf;
+  --accent: #08764f;
+  --soft: #dff6eb;
+  --danger: #b72835;
+  --warning: #994915;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --radius: 8px;
+  --panel-radius: 14px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --panel-padding: clamp(1.25rem, 3vw, 2rem);
+  color-scheme: light;
+  &.dark {
+    color-scheme: dark;
+    --bg: #0e141b;
+    --surface: #151e28;
+    --code: #0b1118;
+    --ink: #edf3f8;
+    --muted: #9faebf;
+    --line: #263240;
+    --field-line: #405266;
+    --accent: #51d39b;
+    --soft: #14352d;
+    --danger: #fca5a5;
+    --warning: #f6b87f;
   }
 }
