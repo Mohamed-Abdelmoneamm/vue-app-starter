@@ -8,7 +8,7 @@ const router = useRouter();
 const controller = new __Name__Controller();
 const { saving, saveFailed } = controller;
 async function save(payload: __Name__PayloadParam) {
-  if (await controller.create(payload)) await router.push("/__slug__");
+  if (await controller.create(payload)) await router.push("/portal/__slug__");
 }
 </script>
 

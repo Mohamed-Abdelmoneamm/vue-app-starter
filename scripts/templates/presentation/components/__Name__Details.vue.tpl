@@ -20,7 +20,7 @@ onUnmounted(() => controller.cancel());
     v-if="itemState.status === 'success'"
     class="panel mx-auto grid max-w-xl gap-6 p-6 sm:p-9"
   >
-    <h1 class="text-2xl font-bold">{{ t("crud.details") }}</h1>
+    <h1 class="page-title">{{ t("crud.details") }}</h1>
     <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-4 wrap-anywhere">
       <dt class="text-muted">ID</dt>
       <dd>{{ itemState.data.id }}</dd>
@@ -36,12 +36,12 @@ onUnmounted(() => controller.cancel());
     <div class="flex flex-wrap gap-3">
       <Button
         as="router-link"
-        :to="'/__slug__/edit/' + id"
+        :to="{ name: 'portal-__slug__-edit', params: { id } }"
         icon="pi pi-pencil"
         :label="t('crud.edit')"
       />
-      <Button as="router-link" to="/__slug__" severity="secondary" :label="t('crud.back')" />
+      <Button as="router-link" to="/portal/__slug__" severity="secondary" :label="t('crud.back')" />
     </div>
   </section>
-  <RecordState v-else :status="itemState.status" back="/__slug__" @retry="load" />
+  <RecordState v-else :status="itemState.status" back="/portal/__slug__" @retry="load" />
 </template>
