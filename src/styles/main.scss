@@ -1,69 +1,48 @@
-@use "@styles/tokens" as *;
-
+@use "./tokens" as *;
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("../assets/fonts/plex-arabic-4.woff2") format("woff2");
+  font-display: swap;
+}
 :root {
   font-family: "Inter Variable", "Segoe UI", Arial, sans-serif;
-  --bg: #f7f9fc;
-  --surface: white;
-  --ink: #12213d;
-  --muted: #58677f;
-  --line: #dfe5ee;
-  --accent: #2459e0;
-  --soft: #edf3ff;
-  --code: #f0f4fa;
-  color-scheme: light;
-  &.dark {
-    color-scheme: dark;
-    --bg: #0d1422;
-    --surface: #141f33;
-    --ink: #eff5ff;
-    --line: #2e3e58;
-    --muted: #a9bad5;
-    --accent: #94b6ff;
-    --soft: #1b2b4e;
-    --code: #1d2a40;
-  }
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
 }
-
+.container-width {
+  width: min(calc(100% - 2 * var(--gutter)), #{$container});
+  margin-inline: auto;
+}
+.page-title,
+.section-title {
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.page-title {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+}
+.section-title {
+  font-size: 1.25rem;
+}
+:root[dir="rtl"] :is(.page-title, .section-title) {
+  font-weight: 400;
+  line-height: 1.45;
+}
 body {
   background: var(--bg);
   color: var(--ink);
 }
 button {
   cursor: pointer;
+  &:disabled {
+    cursor: not-allowed;
+  }
 }
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-}
-.shell {
-  width: min($container, calc(100% - 48px));
-  margin-inline: auto;
-}
-.topbar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  .shell {
-    min-height: 76px;
-  }
-  .brand {
-    font-weight: 730;
-    font-size: 1.2rem;
-    letter-spacing: -0.04em;
-    overflow-wrap: anywhere;
-  }
-  nav {
-    margin-inline-start: 32px;
-    font-size: 0.9rem;
-    color: var(--muted);
-    font-weight: 550;
-  }
-  nav a:hover,
-  .router-link-active {
-    color: var(--accent);
-  }
-  .brand {
-    color: var(--ink);
-  }
 }
 .icon-btn {
   display: inline-flex;
@@ -71,7 +50,7 @@ button {
   justify-content: center;
   min-height: 40px;
   min-width: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   color: var(--muted);
   font-size: 0.95rem;
   &:hover {
@@ -81,47 +60,26 @@ button {
 }
 .panel {
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--panel-radius);
   background: var(--surface);
-  box-shadow: 0 4px 12px #162a5005;
+  box-shadow: 0 8px 32px #0b182506;
 }
 #nprogress .bar {
   background: var(--accent);
 }
 :root[dir="rtl"] {
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Inter Variable", sans-serif;
+  font-synthesis: weight;
   * {
     letter-spacing: normal;
   }
 }
-@include compact {
-  .shell {
-    width: calc(100% - 32px);
-  }
-  .topbar {
-    .shell {
-      padding-block: 14px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    nav {
-      order: 3;
-      width: 100%;
-      margin: 0;
-      padding-inline: 4px;
-    }
-    .brand {
-      font-size: 1.05rem;
-    }
-  }
-}
-
 .crud-select {
   color: var(--ink);
   background: var(--surface);
   padding: 0.56rem 0.8rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 .crud-table {
   width: 100%;
@@ -189,7 +147,38 @@ button {
   font-size: 0.82rem;
   font-weight: 550;
   &.active {
-    background: #d7faec;
-    color: #006442;
+    background: var(--soft);
+    color: var(--accent);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .p-button,
+  .icon-btn {
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      color 0.18s,
+      transform 0.18s var(--ease-out),
+      box-shadow 0.18s;
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
+  @media (hover: hover) {
+    .p-button:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 16px #0002;
+    }
+  }
+  .portal-content > *,
+  .sign-in {
+    animation: rise 0.38s var(--ease-out);
   }
 }

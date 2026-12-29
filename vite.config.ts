@@ -1,3 +1,5 @@
+import { homedir } from "node:os";
+import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
@@ -12,7 +14,16 @@ const alias = Object.fromEntries(
   ]),
 );
 
-export default defineConfig({
+// Only local development needs a shell path. Keep machine paths out of builds.
+const folder = relative(homedir(), fileURLToPath(new URL(".", import.meta.url)));
+const localDir = /^(?!\.\.\/)[\p{L}\p{N}._/-]+$/u.test(folder) ? "~/" + folder : "";
+
+export default defineConfig(({ command, isPreview }) => ({
   plugins: [vue(), tailwindcss()],
   resolve: { alias },
-});
+  define: {
+    "import.meta.env.STARTER_DIR": JSON.stringify(
+      command === "serve" && !isPreview ? localDir : "",
+    ),
+  },
+}));
