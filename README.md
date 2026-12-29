@@ -19,41 +19,73 @@ The create command exports the latest local commit to a sibling folder. It updat
 
 To keep the starter's commit history, you can also run `git clone ./vue-app-starter my-shop` from its parent directory. A regular clone keeps the original name and points `origin` at the starter. Run `git remote remove origin` in that clone before setting your project's own remote.
 
-## Generate your first feature
+## Try the example
 
-Run this in the **new app**, then open `/products` on the Vite server.
+Open `/example` or choose **View example**. The feature uses the same layers and routes as the generator. Six sample records let you try search, status filtering, pagination, validation, details, editing and confirmed deletion. Its Axios adapter stores changes in this browser, independently of your API settings. Use sample values here. The original checklist remains at `/tasks`.
+
+| Page             | URL               | View                | Component            |
+| ---------------- | ----------------- | ------------------- | -------------------- |
+| Index and delete | `/example`        | `exampleIndex.vue`  | `ExampleList.vue`    |
+| Add              | `/example/add`    | `CreateExample.vue` | `ExampleAdd.vue`     |
+| Details          | `/example/show/1` | `exampleShow.vue`   | `ExampleDetails.vue` |
+| Edit             | `/example/edit/1` | `exampleEdit.vue`   | `ExampleEdit.vue`    |
+
+## Generate a CRUD feature
+
+Run one of these commands in the new app after `npm ci`.
 
 ```sh
+# Connect to your REST API
 npm run feature -- products
+
+# Work with sample records in the browser
+npm run feature -- orders --local
+
+# Specify an irregular singular name for files and classes
+npm run feature -- people --entity person
 ```
 
-Use a unique name like `products` or `order-items`. The generator creates a lazy route, view, list component, controller, repository, API service, endpoints, model and query parameters under `src/modules/features/products/`. Existing feature directories are protected. The router collects each feature's `routes.ts` automatically. Add a navigation link wherever you need it.
+Open `/products`, `/orders` or `/people` respectively. The generator keeps the route and folder name, removes a simple trailing plural s for class names and accepts `--entity` for exceptions. Existing directories are protected. The router collects `routes.ts` automatically. Add a navigation link wherever you need it.
 
-The generated page sends a request only when you click **Load records**. Its starter contract is `GET /api/products?search=&page=1&per_page=20` with an array of `{ id, name }` records, optionally wrapped in `{ data: [...] }`.
+In `src/modules/features/products/` you get the following files.
 
-1. Set your API base in `.env.local` if you use a different origin or prefix. Copy `.env.example` for the available settings. Restart Vite. All `VITE_*` values are visible in the browser.
-2. Edit `data/api/` to match your paths and HTTP methods. Use the inherited Axios `request` method for custom operations.
-3. Map request keys in `core/params/` and validate responses in `core/models/`. Override the repository's `rows` method for a different response envelope.
-4. Add interactions in `presentation/`. The base controller handles loading, empty results, errors and cancellation. Use a fresh controller for each mounted view.
-5. Run `npm run check`. For project-wide generator changes, edit `scripts/templates/`.
+- `core/` contains the status enum, typed record model, ID, list filters and payload parameters.
+- `data/api/` defines paths and the Axios service. `data/repo/` handles mapping responses.
+- `presentation/controller/` manages request state. `presentation/components/` contains the list, details, add and edit components plus a shared form.
+- `views/` contains the four lazy route views. `routes.ts` maps them to the URLs.
+
+### Connect a backend
+
+The REST version loads the list when the page opens. Configure `VITE_API_BASE_URL` in `.env.local` if your base differs from `/api`. Restart Vite after changes. Every `VITE_*` setting is public. To switch a local feature to REST, remove the local client import and constructor in its API service and the sample data notice in its list.
+
+| Action | Default request          | Contract                                                                                                                    |
+| ------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| List   | `GET /api/products`      | Sends search, optional status, page and per_page. Accepts an array or a data array with optional meta.total for pagination. |
+| Show   | `GET /api/products/1`    | Returns a record or a data object containing the record.                                                                    |
+| Add    | `POST /api/products`     | Sends name, email and status.                                                                                               |
+| Edit   | `PUT /api/products/1`    | Sends the same fields as add.                                                                                               |
+| Delete | `DELETE /api/products/1` | Requires confirmation in the list.                                                                                          |
+
+Records use a positive numeric ID, a name, an email and a status of `active` or `inactive`. Change these fields together in the model, parameters, form, list and details. Adjust paths in the endpoints file and override HTTP methods in the service as needed. Writes require a successful HTTP response and support empty response bodies. Run `npm run check` after edits. For changes to future features, edit `scripts/templates/`.
 
 ## Where things live
 
-| Location                      | Purpose                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------ |
-| `src/main.ts`                 | Pinia persistence, PrimeVue Aura, PrimeIcons, toast service, Vue I18n and Vue Router             |
-| `src/base/`                   | Core models, parameters, environment settings, Axios, API services, repositories and controllers |
-| `src/modules/features/tasks/` | Example checklist using `public/tasks.json` and a persisted Pinia store                          |
-| `src/router/`                 | History routing, lazy views, NProgress, scroll restoration and the 404 page                      |
-| `src/locales/`, `src/stores/` | English, Arabic, RTL and saved language and theme preferences                                    |
-| `src/styles/`                 | Tailwind CSS layers, Sass tokens and global theme styles                                         |
-| `tsconfig.app.json`           | Shared alias definitions for TypeScript, Vite, Vitest and Sass                                   |
+| Location                        | Purpose                                                                                          |
+| ------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `src/main.ts`                   | Pinia persistence, PrimeVue Aura, PrimeIcons, toast service, Vue I18n and Vue Router             |
+| `src/base/`                     | Core models, parameters, environment settings, Axios, API services, repositories and controllers |
+| `src/modules/features/example/` | CRUD example with a local Axios adapter                                                          |
+| `src/modules/features/tasks/`   | Example checklist using `public/tasks.json` and a persisted Pinia store                          |
+| `src/router/`                   | History routing, lazy views, NProgress, scroll restoration and the 404 page                      |
+| `src/locales/`, `src/stores/`   | English, Arabic, RTL and saved language and theme preferences                                    |
+| `src/styles/`                   | Tailwind CSS layers, Sass tokens and global theme styles                                         |
+| `tsconfig.app.json`             | Shared alias definitions for TypeScript, Vite, Vitest and Sass                                   |
 
 Use `@/` for `src/`, `@base/` for `src/base/`, `@features/` for `src/modules/features/`, `@shared/` for `src/shared/` and `@styles/` for `src/styles/`. For Sass, use `@use "@styles/tokens" as *;`. Keep the Tailwind import in `tailwind.css` and use `<style scoped lang="scss">` in Vue components.
 
 ## Replace the demo
 
-Replace `src/views/HomeView.vue` and the header links in `src/App.vue`. Remove `src/modules/features/tasks/` and `public/tasks.json` together. The router will drop the example route. Replace `public/mark.svg` and remove `src/assets/stack.svg` after replacing the home page. Update the PrimeVue preset in `src/main.ts` and color variables in `src/styles/main.scss`.
+Replace `src/views/HomeView.vue` and the header links in `src/App.vue`. Remove `src/modules/features/tasks/` and `public/tasks.json` together. Remove `src/modules/features/example/` when you no longer need the CRUD demo. The generator works independently of both demo folders. Replace `public/mark.svg` and remove `src/assets/stack.svg` after replacing the home page. Update the PrimeVue preset in `src/main.ts` and color variables in `src/styles/main.scss`.
 
 ## Quality checks and deployment
 

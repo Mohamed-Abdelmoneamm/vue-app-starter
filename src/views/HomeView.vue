@@ -11,11 +11,13 @@ import artwork from "@/assets/stack.svg";
 const { t } = useI18n();
 const router = useRouter();
 const visible = ref(false);
+const local = ref(false);
 const name = ref("products");
 const valid = computed(
   () =>
     /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name.value) &&
     !["src", "assets", "api"].includes(name.value) &&
+    !/-(add|show|edit)$/.test(name.value) &&
     !router.hasRoute(name.value),
 );
 const commands = [
@@ -37,7 +39,7 @@ const commands = [
         <Button icon="pi pi-plus" :label="t('new')" @click="visible = true" />
         <Button
           as="router-link"
-          to="/tasks"
+          to="/example"
           severity="secondary"
           :label="t('view')"
           icon="pi pi-arrow-up-right"
@@ -94,10 +96,16 @@ const commands = [
         :invalid="!valid"
         aria-describedby="feature-help"
       />
+      <label class="flex items-center gap-2"
+        ><input v-model="local" type="checkbox" />{{ t("crud.useLocal") }}</label
+      >
       <p id="feature-help" class="text-sm text-muted">
         {{ valid ? t("steps", { path: "/" + name }) : t("hint") }}
       </p>
-      <CommandCopy v-if="valid" :command="'npm run feature -- ' + name" />
+      <CommandCopy
+        v-if="valid"
+        :command="'npm run feature -- ' + name + (local ? ' --local' : '')"
+      />
     </div>
   </Dialog>
 </template>

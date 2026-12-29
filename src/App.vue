@@ -34,7 +34,8 @@ watchEffect(() => {
       </RouterLink>
       <nav class="flex items-center gap-6" :aria-label="t('route')">
         <RouterLink to="/">{{ t("start") }}</RouterLink>
-        <RouterLink to="/tasks">{{ t("example") }}</RouterLink>
+        <RouterLink to="/example">{{ t("example") }}</RouterLink>
+        <RouterLink to="/tasks">{{ t("tasks") }}</RouterLink>
       </nav>
       <div class="ms-auto flex items-center gap-1">
         <button class="icon-btn gap-2 px-3" @click="prefs.language = locale === 'en' ? 'ar' : 'en'">
