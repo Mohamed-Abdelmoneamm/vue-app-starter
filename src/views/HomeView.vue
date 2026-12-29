@@ -18,7 +18,8 @@ const valid = computed(
     /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name.value) &&
     !["src", "assets", "api"].includes(name.value) &&
     !/-(add|show|edit)$/.test(name.value) &&
-    !router.hasRoute(name.value),
+    !router.hasRoute(name.value) &&
+    !router.hasRoute("portal-" + name.value),
 );
 const commands = [
   { title: "dev", command: "npm run dev", icon: "play" },

@@ -17,12 +17,12 @@ onMounted(load);
 onUnmounted(() => controller.cancel());
 
 async function save(payload: __Name__PayloadParam) {
-  if (await controller.update(record, payload)) await router.push("/__slug__");
+  if (await controller.update(record, payload)) await router.push("/portal/__slug__");
 }
 </script>
 
 <template>
   <__Name__Form v-if="itemState.status==='success'" :initial="itemState.data" :saving="saving"
   :failed="saveFailed" @submit="save" />
-  <RecordState v-else :status="itemState.status" back="/__slug__" @retry="load" />
+  <RecordState v-else :status="itemState.status" back="/portal/__slug__" @retry="load" />
 </template>

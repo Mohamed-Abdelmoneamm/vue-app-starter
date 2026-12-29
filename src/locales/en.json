@@ -16,7 +16,7 @@
   "copyManually": "Select the command and copy it manually.",
   "name": "Feature name",
   "hint": "Use a unique name with lowercase letters, numbers and single hyphens. Start with a letter.",
-  "steps": "Run this in your project root, then open {path}.",
+  "steps": "Run this in your project root, then open /portal{path}.",
   "failed": "Could not load records. Check the endpoint and try again.",
   "empty": "No records yet.",
   "missing": "Page not found",

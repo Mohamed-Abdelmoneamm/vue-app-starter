@@ -39,8 +39,8 @@ onUnmounted(() => controller.cancel());
 <template>
   <section class="panel p-5 sm:p-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="text-3xl font-bold">__Heading__</h1>
-      <Button as="router-link" to="/__slug__/add" icon="pi pi-plus" :label="t('crud.add')" />
+      <h1 class="page-title">__Heading__</h1>
+      <Button as="router-link" :to="{ name: 'portal-__slug__-add' }" icon="pi pi-plus" :label="t('crud.add')" />
     </div>
     __localNotice__
     <form class="my-6 flex flex-wrap gap-3" @submit.prevent="search">
@@ -88,7 +88,7 @@ onUnmounted(() => controller.cancel());
               <div class="flex gap-1">
                 <Button
                   as="router-link"
-                  :to="'/__slug__/show/' + item.id"
+                  :to="{ name: 'portal-__slug__-show', params: { id: item.id } }"
                   icon="pi pi-eye"
                   text
                   :aria-label="t('crud.details') + ' ' + item.name"
@@ -96,7 +96,7 @@ onUnmounted(() => controller.cancel());
                 />
                 <Button
                   as="router-link"
-                  :to="'/__slug__/edit/' + item.id"
+                  :to="{ name: 'portal-__slug__-edit', params: { id: item.id } }"
                   icon="pi pi-pencil"
                   text
                   :aria-label="t('crud.edit') + ' ' + item.name"
