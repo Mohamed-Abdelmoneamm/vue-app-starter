@@ -30,14 +30,24 @@ function submit() {
 
 <template>
   <form class="panel mx-auto grid max-w-xl gap-5 p-6 sm:p-9" @submit.prevent="submit">
-    <h1 class="text-2xl font-bold">{{ t(initial ? "crud.edit" : "crud.add") }}</h1>
-    <label class="grid gap-2"
+    <h1 class="page-title">
+      {{ t(initial ? "portal.editEmployee" : "portal.addEmployee") }}
+    </h1>
+    <label class="grid min-w-0 gap-2"
       >{{ t("crud.name") }}
-      <InputText v-model.trim="form.name" name="name" required maxlength="100" :disabled="saving" />
+      <InputText
+        class="min-w-0"
+        v-model.trim="form.name"
+        name="name"
+        required
+        maxlength="100"
+        :disabled="saving"
+      />
     </label>
-    <label class="grid gap-2"
+    <label class="grid min-w-0 gap-2"
       >{{ t("crud.email") }}
       <InputText
+        class="min-w-0"
         v-model.trim="form.email"
         name="email"
         type="email"
@@ -47,7 +57,7 @@ function submit() {
         :disabled="saving"
       />
     </label>
-    <label class="grid gap-2"
+    <label class="grid min-w-0 gap-2"
       >{{ t("crud.status") }}
       <select v-model="form.status" name="status" class="crud-select" :disabled="saving">
         <option v-for="status in ExampleStatus" :key="status" :value="status">
@@ -58,7 +68,12 @@ function submit() {
     <p v-if="invalid || failed" role="alert">{{ t(invalid ? "crud.invalid" : "crud.failed") }}</p>
     <div class="flex flex-wrap gap-3">
       <Button type="submit" icon="pi pi-check" :label="t('crud.save')" :loading="saving" />
-      <Button as="router-link" to="/example" severity="secondary" :label="t('crud.cancel')" />
+      <Button
+        as="router-link"
+        to="/portal/employees"
+        severity="secondary"
+        :label="t('crud.cancel')"
+      />
     </div>
   </form>
 </template>

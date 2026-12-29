@@ -74,6 +74,40 @@ describe("portal", () => {
     expect(router.currentRoute.value.query.redirect).toBe("/portal");
   });
 
+  it.each([
+    ["add", "new", "add"],
+    ["show", "42/details", "show/42"],
+    ["edit", "42", "edit/42"],
+  ])("resolves %s screens and old links inside the same portal", (action, canonical, legacy) => {
+    const router = makeRouter();
+    const name = "portal-employees-" + action;
+    const path = "/portal/employees/" + canonical;
+    expect(router.resolve({ name, params: action === "add" ? {} : { id: 42 } }).path).toBe(path);
+    for (const link of [
+      path,
+      "/portal/example/" + canonical,
+      "/portal/example/" + legacy,
+      "/example/" + legacy,
+    ]) {
+      const target = router.resolve(link);
+      expect(target.name).toBe(name);
+      expect(target.meta).toMatchObject({
+        requiresAuth: true,
+        portal: true,
+        section: "portal-employees",
+      });
+      expect(returnPath(router, link)).toBe(link);
+    }
+  });
+
+  it("rejects invalid record identifiers", () => {
+    const router = makeRouter();
+    for (const id of ["0", "01", "-1", "abc", "1234567890123456"]) {
+      expect(router.resolve("/portal/employees/" + id + "/details").name).toBe("not-found");
+      expect(router.resolve("/portal/example/" + id).name).toBe("not-found");
+    }
+  });
+
   it("validates profile edits separately from login and resets preferences", () => {
     const profile = useProfile();
     const prefs = usePreferences();

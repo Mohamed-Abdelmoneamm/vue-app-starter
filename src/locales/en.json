@@ -1,6 +1,6 @@
 {
   "start": "Quick start",
-  "example": "Example",
+  "example": "Employees",
   "dark": "Use dark theme",
   "light": "Use light theme",
   "pauseMotion": "Pause animations",
@@ -89,12 +89,19 @@
     "autoSave": "Changes are saved automatically in this browser.",
     "reset": "Restore defaults",
     "greeting": "Welcome, {name}",
+    "recent": "Recent employees",
     "email": "Email address",
     "search": "Find a page",
     "noMatches": "No matching pages",
     "skip": "Skip to content",
     "navigation": "Search pages",
-    "close": "Close navigation"
+    "close": "Close navigation",
+    "addEmployee": "Add employee",
+    "editEmployee": "Edit employee",
+    "employeeDetails": "Employee details",
+    "allEmployees": "All employees",
+    "recentHint": "The five most recently added employees.",
+    "addedOn": "Date added"
   },
   "project": "Back to new project",
   "projectName": "Enter your project name",

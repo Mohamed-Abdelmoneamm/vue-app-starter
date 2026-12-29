@@ -17,7 +17,7 @@ onMounted(load);
 onUnmounted(() => controller.cancel());
 
 async function save(payload: ExamplePayloadParam) {
-  if (await controller.update(record, payload)) await router.push("/example");
+  if (await controller.update(record, payload)) await router.push("/portal/employees");
 }
 </script>
 
@@ -29,5 +29,5 @@ async function save(payload: ExamplePayloadParam) {
     :failed="saveFailed"
     @submit="save"
   />
-  <RecordState v-else :status="itemState.status" back="/example" @retry="load" />
+  <RecordState v-else :status="itemState.status" back="/portal/employees" @retry="load" />
 </template>
